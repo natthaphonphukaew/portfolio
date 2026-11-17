@@ -203,16 +203,15 @@ export const works = [
     tags: ['Product Management', 'Startup', 'Full-Stack', 'Marketplace', 'UX/UI'],
     description: [
       'SIT Innoventure is the faculty’s startup program — a series of workshops that take a team from idea to pitch. Our team, Madiva777, built Cosaki: an end-to-end cosplay rental platform that tackles the pain points of the cosplay community, from finding costumes to renting and returning them.',
-      'I was the product lead. I owned the overall product vision and direction and built it hands-on across both the frontend and backend. We progressed from the final 14 through to the final 7 teams, and shipped a working product that is live today.',
+      'I was the product lead. I owned the overall product vision and direction and built it hands-on across both the frontend and backend. We progressed from the final 14 through to the final 7 teams, and shipped a working product.',
     ],
     highlights: [
       'Reached the final 7 teams out of the whole programme',
       'Product lead — owning the full product vision',
-      'Built both frontend and backend, and shipped it live',
+      'Built both frontend and backend, and shipped it to production',
       'End-to-end cosplay rental marketplace',
     ],
     links: [
-      { label: 'Live Demo', url: 'https://cosaki-production.up.railway.app/' },
       { label: 'Pitch Deck', url: 'https://www.canva.com/design/DAHK16Hup3I/zLQ0m7pGat4Al5Jn5IPl3g/view' },
     ],
     gallery: [
