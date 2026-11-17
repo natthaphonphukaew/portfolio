@@ -265,6 +265,7 @@ export const works = [
       { src: '/works/nitmx/g4.jpg', caption: 'A real ฿195,000 case, step by step' },
       { src: '/works/nitmx/g5.jpg', caption: 'Why NITMX — the only cross-bank vantage point' },
       { src: '/works/nitmx/g6.jpg', caption: 'Team HTTPS announced in the final 15' },
+      { src: '/works/nitmx/g7.jpg', caption: 'Team HTTPS at the NITMX Fintech Bootcamp' },
     ],
   },
 
