@@ -165,7 +165,7 @@ export const works = [
     yearLabel: '2026',
     type: 'Hackathon',
     role: 'Game Developer & IoT Engineer',
-    team: '3 days',
+    team: 'Team of 2 · 3 days',
     award: 'Consolation Prize · ฿2,000',
     cover: '/works/paw-guardian/cover.png',
     tags: ['Unity', 'IoT', 'Game Development', 'Sensors', 'HealthTech', 'Rehabilitation'],
