@@ -2,7 +2,7 @@ import SectionHead from './SectionHead'
 import Reveal from './Reveal'
 import { profile } from '../data/profile'
 
-const labelFor = { email: 'Email', phone: 'Phone', instagram: 'Instagram', facebook: 'Facebook' }
+const labelFor = { email: 'Email', phone: 'Phone', linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook' }
 
 export default function Footer() {
   return (

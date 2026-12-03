@@ -96,6 +96,11 @@ export const profile = {
   contacts: [
     { type: 'email', label: 'nutthaphon926@gmail.com', href: 'mailto:nutthaphon926@gmail.com' },
     { type: 'phone', label: '064-287-6379', href: 'tel:+66642876379' },
+    {
+      type: 'linkedin',
+      label: 'in/natthaphonphukaew',
+      href: 'https://www.linkedin.com/in/natthaphonphukaew',
+    },
     { type: 'instagram', label: '@z_nxtz', href: 'https://instagram.com/z_nxtz' },
     {
       type: 'facebook',
