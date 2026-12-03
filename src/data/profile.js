@@ -14,6 +14,7 @@ export const profile = {
     university: 'King Mongkut’s University of Technology Thonburi (KMUTT)',
     year: '3rd year',
     gpax: '3.76',
+    scholarship: 'Academic Excellence, 2026',
   },
 
   // Shown on the hero portrait badge

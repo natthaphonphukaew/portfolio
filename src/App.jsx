@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Works from './components/Works'
+import Beyond from './components/Beyond'
 import Footer from './components/Footer'
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
         <Hero />
         <About />
         <Works />
+        <Beyond />
       </main>
       <Footer />
     </div>

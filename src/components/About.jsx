@@ -10,6 +10,7 @@ export default function About() {
     ['University', education.university],
     ['Standing', education.year],
     ['GPAX', education.gpax],
+    ['Scholarship', education.scholarship],
   ]
 
   return (

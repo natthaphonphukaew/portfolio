@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer id="contact" className="scroll-mt-16 pb-10 pt-16 sm:pt-24">
       <div className="page">
-        <SectionHead number="03" label="Contact" />
+        <SectionHead number="04" label="Contact" />
 
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <Reveal className="md:col-span-7">

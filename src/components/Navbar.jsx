@@ -5,6 +5,7 @@ import { profile } from '../data/profile'
 const links = [
   { href: '#about', label: 'About' },
   { href: '#work', label: 'Work' },
+  { href: '#beyond', label: 'Activities' },
   { href: '#contact', label: 'Contact' },
 ]
 
@@ -32,7 +33,7 @@ export default function Navbar({ theme, toggle }) {
         <div className="flex items-center gap-4 sm:gap-7">
           <ul className="flex items-center gap-4 text-sm sm:gap-7">
             {links.map((l) => (
-              <li key={l.href} className={l.href === '#about' ? 'hidden sm:block' : undefined}>
+              <li key={l.href} className={l.href === '#about' || l.href === '#beyond' ? 'hidden sm:block' : undefined}>
                 <a href={l.href} className="text-muted transition-colors hover:text-ink">
                   {l.label}
                 </a>
