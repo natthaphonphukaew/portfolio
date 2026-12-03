@@ -1,142 +1,83 @@
-import { motion } from 'framer-motion'
-import { GraduationCap, MapPin, Sparkles } from 'lucide-react'
+import Reveal from './Reveal'
+import SectionHead from './SectionHead'
 import { profile } from '../data/profile'
 
-const reveal = {
-  hidden: { opacity: 0, y: 24 },
-  show: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: 'easeOut', delay: i * 0.06 },
-  }),
-}
-
 export default function About() {
-  return (
-    <section id="about" className="scroll-mt-20 py-20 sm:py-28">
-      <div className="section">
-        <motion.span
-          variants={reveal}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.6 }}
-          className="eyebrow mb-4"
-        >
-          <Sparkles size={14} /> About Me
-        </motion.span>
+  const { education } = profile
+  const eduRows = [
+    ['Degree', education.degree],
+    ['Faculty', education.school],
+    ['University', education.university],
+    ['Standing', education.year],
+    ['GPAX', education.gpax],
+  ]
 
-        <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
-          {/* Bio + summary */}
-          <div>
+  return (
+    <section id="about" className="scroll-mt-16 py-16 sm:py-24">
+      <div className="page">
+        <SectionHead number="01" label="About" />
+
+        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
+          {/* Bio */}
+          <div className="md:col-span-7">
             {profile.about.map((p, i) => (
-              <motion.p
+              <Reveal
+                as="p"
                 key={i}
-                custom={i}
-                variants={reveal}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.4 }}
-                className="mb-5 text-base leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-lg"
+                delay={i * 0.05}
+                className={
+                  i === 0
+                    ? 'font-serif text-[1.4rem] leading-[1.5] sm:text-[1.6rem]'
+                    : 'mt-6 text-[17px] leading-relaxed text-muted'
+                }
               >
                 {p}
-              </motion.p>
+              </Reveal>
             ))}
 
-            <motion.div
-              variants={reveal}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.4 }}
-              className="card mt-2 border-l-4 border-l-accent-500 p-5"
-            >
-              <p className="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">
-                In short
-              </p>
-              <p className="mt-2 text-zinc-700 dark:text-zinc-200">{profile.summary}</p>
-            </motion.div>
+            <Reveal as="blockquote" className="mt-10 border-l-2 border-accent pl-5">
+              <p className="label mb-2">In short</p>
+              <p className="text-[17px] leading-relaxed">{profile.summary}</p>
+            </Reveal>
           </div>
 
-          {/* Education card */}
-          <motion.aside
-            variants={reveal}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            className="card h-fit p-6"
-          >
-            <div className="mb-4 flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent-500/15 text-accent-600 dark:text-accent-400">
-                <GraduationCap size={22} />
-              </span>
-              <h3 className="text-lg font-bold">Education</h3>
-            </div>
-            <dl className="space-y-3 text-sm">
-              <div>
-                <dt className="text-zinc-500 dark:text-zinc-400">Degree</dt>
-                <dd className="font-semibold">{profile.education.degree}</dd>
-              </div>
-              <div>
-                <dt className="text-zinc-500 dark:text-zinc-400">Faculty</dt>
-                <dd className="font-semibold">{profile.education.school}</dd>
-              </div>
-              <div>
-                <dt className="text-zinc-500 dark:text-zinc-400">University</dt>
-                <dd className="font-semibold">{profile.education.university}</dd>
-              </div>
-              <div className="flex gap-6">
-                <div>
-                  <dt className="text-zinc-500 dark:text-zinc-400">Standing</dt>
-                  <dd className="font-semibold">{profile.education.year}</dd>
+          {/* Education as a ledger */}
+          <Reveal as="aside" className="md:col-span-4 md:col-start-9">
+            <h3 className="label mb-3">Education</h3>
+            <dl className="text-[15px]">
+              {eduRows.map(([k, val]) => (
+                <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-4 border-t border-rule py-3">
+                  <dt className="text-faint">{k}</dt>
+                  <dd>{val}</dd>
                 </div>
-                <div>
-                  <dt className="text-zinc-500 dark:text-zinc-400">GPAX</dt>
-                  <dd className="font-semibold text-accent-600 dark:text-accent-400">
-                    {profile.education.gpax}
-                  </dd>
-                </div>
-              </div>
+              ))}
             </dl>
-            <div className="mt-5 flex items-center gap-2 border-t border-zinc-200 pt-4 text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-              <MapPin size={15} /> {profile.location}
-            </div>
-          </motion.aside>
+          </Reveal>
         </div>
 
-        {/* Skills */}
-        <div className="mt-16">
-          <motion.h3
-            variants={reveal}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.6 }}
-            className="mb-6 text-xl font-bold sm:text-2xl"
-          >
-            Skills & Toolkit
-          </motion.h3>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {profile.skills.map((group, i) => (
-              <motion.div
-                key={group.group}
-                custom={i}
-                variants={reveal}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.2 }}
-                className="card p-5 transition-shadow duration-300 hover:shadow-glow-sm"
+        {/* Skills: group on the left, items as running text — no chips */}
+        <div className="mt-20">
+          <Reveal as="h3" className="serif mb-8 text-3xl sm:text-4xl">
+            Skills &amp; toolkit
+          </Reveal>
+          <dl>
+            {profile.skills.map((g) => (
+              <Reveal
+                key={g.group}
+                className="grid gap-2 border-t border-rule py-5 md:grid-cols-12 md:gap-8"
               >
-                <h4 className="mb-3 text-sm font-bold text-accent-600 dark:text-accent-400">
-                  {group.group}
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((s) => (
-                    <span key={s} className="chip">
+                <dt className="label pt-1 md:col-span-3">{g.group}</dt>
+                <dd className="text-[15px] leading-relaxed md:col-span-9">
+                  {g.items.map((s, i) => (
+                    <span key={s}>
                       {s}
+                      {i < g.items.length - 1 && <span className="mx-2 text-faint">/</span>}
                     </span>
                   ))}
-                </div>
-              </motion.div>
+                </dd>
+              </Reveal>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </section>

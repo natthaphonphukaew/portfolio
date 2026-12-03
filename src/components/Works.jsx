@@ -1,71 +1,104 @@
 import { useMemo, useState } from 'react'
-import { motion, LayoutGroup } from 'framer-motion'
-import { FolderGit2 } from 'lucide-react'
 import { works, yearFilters } from '../data/works'
-import WorkCard from './WorkCard'
+import SectionHead from './SectionHead'
+import Reveal from './Reveal'
+import FeaturedWork from './FeaturedWork'
+import WorkRow from './WorkRow'
 import WorkModal from './WorkModal'
+
+// The competitions that open the section and the pictures each one cycles
+// through — people first (the team, the stage, the award), then the work.
+// File names are from that project's gallery in works.js. They are shown newest
+// first, by their position in works.js (which is kept oldest → newest), so the
+// order of this list does not matter.
+const FEATURED = [
+  { slug: 'nitmx-trust-provenance', slides: ['g7.jpg', 'cover.jpg', 'g4.jpg'] },
+  { slug: 'hello-world-hippo', slides: ['g2.jpg', 'g4.jpg', 'g3.jpg', 'cover.png'] },
+  { slug: 'cosaki', slides: ['g2.jpg', 'g3.jpg', 'g4.jpg', 'g5.jpg'] },
+  { slug: 'axtra-mile', slides: ['cover.jpg', 'g1.jpg', 'g2.jpg'] },
+  { slug: 'paw-guardian', slides: ['g5.jpg', 'cover.png', 'g3.jpg'] },
+]
+
+function resolveFeatured() {
+  return FEATURED.map(({ slug, slides }) => {
+    const at = works.findIndex((w) => w.slug === slug)
+    if (at < 0) return null
+    const work = works[at]
+    const pics = slides
+      .map((f) => work.gallery?.find((g) => g.src.endsWith(`/${f}`)))
+      .filter(Boolean)
+    return { at, work, slides: pics.length ? pics : [{ src: work.cover, caption: '' }] }
+  })
+    .filter(Boolean)
+    .sort((a, b) => b.at - a.at)
+}
 
 export default function Works() {
   const [filter, setFilter] = useState('all')
   const [active, setActive] = useState(null)
 
-  const filtered = useMemo(
-    () => (filter === 'all' ? works : works.filter((w) => w.year === filter)),
-    [filter],
-  )
+  const featured = useMemo(resolveFeatured, [])
+
+  // Newest first: works.js is kept in chronological order.
+  const index = useMemo(() => {
+    const list = filter === 'all' ? works : works.filter((w) => w.year === filter)
+    return [...list].reverse()
+  }, [filter])
 
   return (
-    <section id="work" className="scroll-mt-20 py-20 sm:py-28">
-      <div className="section">
-        <div className="mb-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <span className="eyebrow mb-3">
-              <FolderGit2 size={14} /> Portfolio
-            </span>
-            <h2 className="text-3xl font-black tracking-tight sm:text-4xl">Selected Work</h2>
-            <p className="mt-2 max-w-lg text-zinc-600 dark:text-zinc-400">
-              Hackathons, product builds and coursework across two years — click any card for the
-              full story and gallery.
-            </p>
-          </div>
+    <section id="work" className="scroll-mt-16 py-16 sm:py-24">
+      <div className="page">
+        <SectionHead number="02" label="Portfolio" title="Selected work" />
 
-          {/* Filter tabs */}
-          <LayoutGroup>
-            <div className="inline-flex flex-wrap gap-1 rounded-full border border-zinc-200 bg-zinc-100/60 p-1 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div>
+          {featured.map(({ work: w, slides }, i) => (
+            <FeaturedWork
+              key={w.slug}
+              work={w}
+              slides={slides}
+              number={String(i + 1).padStart(2, '0')}
+              flip={i % 2 === 1}
+              onOpen={setActive}
+            />
+          ))}
+        </div>
+
+        {/* Full index */}
+        <div className="mt-16 sm:mt-24">
+          <Reveal className="mb-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h3 className="serif text-3xl sm:text-4xl">All work</h3>
+              <p className="mt-2 max-w-lg text-[15px] text-muted">
+                Hackathons, product builds and coursework across three years — open any row for the
+                full story and gallery.
+              </p>
+            </div>
+
+            <div role="tablist" aria-label="Filter by year" className="flex flex-wrap gap-x-5 gap-y-2">
               {yearFilters.map((f) => {
-                const isActive = filter === f.key
+                const on = filter === f.key
                 return (
                   <button
                     key={String(f.key)}
+                    role="tab"
+                    aria-selected={on}
                     onClick={() => setFilter(f.key)}
-                    className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                      isActive
-                        ? 'text-black'
-                        : 'text-zinc-600 hover:text-accent-600 dark:text-zinc-300 dark:hover:text-accent-300'
+                    className={`border-b pb-1 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                      on ? 'border-ink text-ink' : 'border-transparent text-faint hover:text-ink'
                     }`}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="filter-pill"
-                        transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                        className="absolute inset-0 rounded-full bg-gradient-to-r from-accent-500 to-accent-400 shadow-glow-sm"
-                      />
-                    )}
-                    <span className="relative z-10">{f.label}</span>
+                    {f.label}
                   </button>
                 )
               })}
             </div>
-          </LayoutGroup>
-        </div>
+          </Reveal>
 
-        {/* Grid — no AnimatePresence here on purpose: with mode="popLayout" and no
-            exit variant, filtered-out cards never unmount and the filter silently
-            stops working. A plain list keeps the entrance animation and filters correctly. */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((w, i) => (
-            <WorkCard key={w.slug} work={w} index={i} onOpen={setActive} />
-          ))}
+          <ul className="border-b border-rule">
+            {index.map((w) => (
+              <WorkRow key={w.slug} work={w} onOpen={setActive} />
+            ))}
+          </ul>
         </div>
       </div>
 

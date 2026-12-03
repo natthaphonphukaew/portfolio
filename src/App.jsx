@@ -9,7 +9,7 @@ export default function App() {
   const { theme, toggle } = useTheme()
 
   return (
-    <div className="min-h-screen bg-white text-zinc-800 dark:bg-[#0a0a0a] dark:text-zinc-200">
+    <div className="min-h-screen bg-paper text-ink">
       <Navbar theme={theme} toggle={toggle} />
       <main>
         <Hero />

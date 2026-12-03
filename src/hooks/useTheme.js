@@ -2,22 +2,22 @@ import { useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'portfolio-theme'
 
+// index.html already applied the theme before first paint; read it back from there.
 function getInitialTheme() {
-  if (typeof window === 'undefined') return 'dark'
-  const stored = localStorage.getItem(STORAGE_KEY)
-  if (stored === 'light' || stored === 'dark') return stored
-  // Respect OS preference on first visit; default to dark otherwise.
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  if (typeof document === 'undefined') return 'light'
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 
 export function useTheme() {
   const [theme, setTheme] = useState(getInitialTheme)
 
   useEffect(() => {
-    const root = document.documentElement
-    root.classList.toggle('dark', theme === 'dark')
-    root.style.colorScheme = theme
-    localStorage.setItem(STORAGE_KEY, theme)
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+    try {
+      localStorage.setItem(STORAGE_KEY, theme)
+    } catch {
+      // Private mode or blocked storage: the toggle still works for this visit.
+    }
   }, [theme])
 
   const toggle = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))

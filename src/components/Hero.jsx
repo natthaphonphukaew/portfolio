@@ -1,84 +1,70 @@
 import { motion } from 'framer-motion'
-import { ArrowDown, Mail, Sparkles } from 'lucide-react'
 import { profile } from '../data/profile'
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
-}
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-}
+const rise = (delay) => ({
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay },
+})
 
 export default function Hero() {
-  return (
-    <section id="top" className="relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28">
-      {/* Ambient background */}
-      <div className="bg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]" />
-      <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-accent-500/20 blur-3xl" />
+  const { education } = profile
 
-      <div className="section relative grid items-center gap-12 md:grid-cols-[1.4fr_1fr]">
-        <motion.div variants={container} initial="hidden" animate="show">
-          <motion.span variants={item} className="eyebrow mb-5">
-            <Sparkles size={14} /> {profile.role}
-          </motion.span>
+  return (
+    <section id="top" className="pb-16 pt-24 sm:pb-24 sm:pt-32">
+      <div className="page grid gap-12 md:grid-cols-12 md:gap-8">
+        <div className="md:col-span-8">
+          <motion.p {...rise(0)} className="label">
+            {profile.role}
+          </motion.p>
 
           <motion.h1
-            variants={item}
-            className="text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl"
+            {...rise(0.08)}
+            className="serif mt-6 text-[3rem] leading-[1] sm:text-[4.75rem] lg:text-[5.5rem]"
           >
             {profile.name}
-            <span className="mt-2 block text-gradient">{profile.headline}</span>
           </motion.h1>
 
           <motion.p
-            variants={item}
-            className="mt-6 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg"
+            {...rise(0.16)}
+            className="serif mt-4 text-[1.75rem] italic leading-snug text-accent sm:text-[2.25rem]"
+          >
+            {profile.headline}
+          </motion.p>
+
+          <motion.p
+            {...rise(0.24)}
+            className="mt-8 max-w-xl text-[17px] leading-relaxed text-muted"
           >
             {profile.tagline}
           </motion.p>
 
-          <motion.p variants={item} className="mt-4 text-sm text-zinc-500 dark:text-zinc-500">
-            {profile.education.degree} · {profile.education.university} · GPAX {profile.education.gpax}
+          <motion.p {...rise(0.28)} className="mt-5 text-sm text-faint">
+            {education.degree} · {education.university} · GPAX {education.gpax}
           </motion.p>
 
-          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#work" className="btn-primary">
-              View My Work <ArrowDown size={16} />
+          <motion.div {...rise(0.32)} className="mt-9 flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
+            <a href="#work" className="link">
+              View selected work <span aria-hidden>↓</span>
             </a>
-            <a href={profile.primaryContact.href} className="btn-ghost">
-              <Mail size={16} /> Get in Touch
+            <a href={profile.primaryContact.href} className="link">
+              Get in touch <span aria-hidden>→</span>
             </a>
           </motion.div>
-        </motion.div>
+        </div>
 
-        {/* Portrait */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease: 'easeOut', delay: 0.2 }}
-          className="mx-auto w-full max-w-xs md:max-w-none"
-        >
-          <div className="relative">
-            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-accent-500/40 via-transparent to-accent-400/30 blur-xl" />
-            <div className="relative overflow-hidden rounded-[2rem] border border-zinc-200 shadow-xl dark:border-zinc-800">
-              <img
-                src={profile.photo}
-                alt={profile.name}
-                className="aspect-[4/5] w-full object-cover"
-                loading="eager"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-            </div>
-            <div className="absolute -bottom-4 -right-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3 shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">{profile.current.label}</p>
-              <p className="text-sm font-semibold text-accent-600 dark:text-accent-400">
-                {profile.current.value}
-              </p>
-            </div>
-          </div>
-        </motion.div>
+        <motion.figure {...rise(0.2)} className="md:col-span-4 md:pt-10">
+          <img
+            src={profile.photo}
+            alt={profile.name}
+            loading="eager"
+            className="aspect-[4/5] w-full max-w-[20rem] object-cover md:max-w-none"
+          />
+          <figcaption className="mt-3 flex items-baseline justify-between gap-4 border-t border-rule pt-3 text-sm">
+            <span className="label">{profile.current.label}</span>
+            <span className="text-right">{profile.current.value}</span>
+          </figcaption>
+        </motion.figure>
       </div>
     </section>
   )

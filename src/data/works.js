@@ -102,7 +102,7 @@ export const works = [
     type: 'Coding Event',
     role: 'Frontend Developer',
     team: 'Team of 8 · FE 2 / BE 2 / DB 2 / Design 2',
-    award: '🥇 1st Place + Popular Vote',
+    award: '1st Place + Popular Vote',
     cover: '/works/hello-world-hippo/cover.png',
     tags: ['React', 'Tailwind CSS', 'Responsive Design', 'Figma → Code', 'UI Engineering'],
     description: [
@@ -166,7 +166,7 @@ export const works = [
     type: 'Hackathon',
     role: 'Game Developer & IoT Engineer',
     team: '3 days',
-    award: '🏅 Consolation Prize · ฿2,000',
+    award: 'Consolation Prize · ฿2,000',
     cover: '/works/paw-guardian/cover.png',
     tags: ['Unity', 'IoT', 'Game Development', 'Sensors', 'HealthTech', 'Rehabilitation'],
     description: [
@@ -198,7 +198,7 @@ export const works = [
     type: 'Startup Program',
     role: 'Product Lead',
     team: 'Team Madiva777',
-    award: '🏅 Final 7 Teams',
+    award: 'Final 7 Teams',
     cover: '/works/cosaki/cover.jpg',
     tags: ['Product Management', 'Startup', 'Full-Stack', 'Marketplace', 'UX/UI'],
     description: [
